@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bc3k6o0b6wudg"]
+
+[ext_resource type="Script" uid="uid://d1ssy6ag5p8qc" path="res://scenes/grid_square.gd" id="1_mb54p"]
+
+[node name="GridSquare" type="Control" unique_id=1094345125]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mb54p")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=459529343]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="PanelContainer" unique_id=1966191973]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
