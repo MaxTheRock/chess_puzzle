@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://jyy08ywf4ggm"]
 
-[ext_resource type="Script" uid="uid://r6k0t4twxls8" path="res://scenes/game.gd" id="1_yqjtg"]
+[ext_resource type="Script" uid="uid://r6k0t4twxls8" path="res://game.gd" id="1_yqjtg"]
 
 [node name="Game" type="Control" unique_id=1408829324]
 layout_mode = 3
