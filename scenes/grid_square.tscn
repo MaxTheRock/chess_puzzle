@@ -3,11 +3,22 @@
 [ext_resource type="Script" uid="uid://d1ssy6ag5p8qc" path="res://grid_square.gd" id="1_mb54p"]
 [ext_resource type="Texture2D" uid="uid://h4256mwbbplc" path="res://assets/pawn_dark.png" id="2_0wdwx"]
 [ext_resource type="Texture2D" uid="uid://bkpbtc4r4f32" path="res://assets/pawn.png" id="2_a7mnf"]
+[ext_resource type="Texture2D" uid="uid://b74yt5fxk724y" path="res://assets/king_dark.png" id="2_idyle"]
 [ext_resource type="Texture2D" uid="uid://c1s1jba78mpqq" path="res://assets/legal_move_pointer.png" id="3_pba0t"]
 [ext_resource type="Texture2D" uid="uid://33cx5p3hcdx0" path="res://assets/legal_move_none.png" id="4_7cdia"]
+[ext_resource type="Texture2D" uid="uid://blvx5ddyaa7so" path="res://assets/king.png" id="4_ytiy1"]
+[ext_resource type="Texture2D" uid="uid://xnni5pd2ap4y" path="res://assets/legal_capture_pointer.png" id="7_ytiy1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lv3su"]
+atlas = ExtResource("2_idyle")
+region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idyle"]
 atlas = ExtResource("2_0wdwx")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfkov"]
+atlas = ExtResource("4_ytiy1")
 region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lk8tu"]
@@ -22,10 +33,26 @@ region = Rect2(0, 0, 64, 64)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_lv3su")
+}],
+"loop": 1,
+"name": &"dark_king",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_idyle")
 }],
 "loop": 1,
 "name": &"dark_pawn",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hfkov")
+}],
+"loop": 1,
+"name": &"king",
 "speed": 5.0
 }, {
 "frames": [{
@@ -45,6 +72,10 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6n2ov"]
+atlas = ExtResource("7_ytiy1")
+region = Rect2(0, 0, 64, 64)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_7cdia"]
 atlas = ExtResource("3_pba0t")
 region = Rect2(0, 0, 64, 64)
@@ -55,6 +86,14 @@ region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ls0ps"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6n2ov")
+}],
+"loop": 1,
+"name": &"legal_capture",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7cdia")
@@ -93,7 +132,8 @@ offset_bottom = 40.0
 [node name="piece" type="AnimatedSprite2D" parent="PanelContainer" unique_id=1694307153]
 position = Vector2(32, 32)
 sprite_frames = SubResource("SpriteFrames_s7bd6")
-animation = &"dark_pawn"
+animation = &"dark_king"
+frame_progress = 0.67807984
 
 [node name="Button" type="Button" parent="PanelContainer" unique_id=1789496589]
 layout_mode = 2
@@ -102,7 +142,7 @@ flat = true
 [node name="legal_pointer" type="AnimatedSprite2D" parent="PanelContainer" unique_id=487403241]
 position = Vector2(32, 32)
 sprite_frames = SubResource("SpriteFrames_ls0ps")
-animation = &"none"
+animation = &"legal_capture"
 
 [node name="Label" type="Label" parent="PanelContainer" unique_id=1966191973]
 layout_mode = 2

@@ -64,18 +64,24 @@ func assign_place(place_name):
 	
 	if str(id)[1] == "7":
 		piece = "pawn"
+	elif str(id) == "58":
+		piece = "king"
 	else:
 		piece = "none"
 	
 	if str(id)[1] == "2":
 		piece = "pawn"
 		piece_colour = "dark"
+	elif str(id) == "51":
+		piece = "king"
+		piece_colour = "dark"
 	
 	if piece_colour == "dark" and piece != "none":
 		sprite.play("dark_" + piece)
 	else:
 		sprite.play(piece)
-	#id_label.text = id
+	# comment this when not testing
+	id_label.text = id
 	$PanelContainer.add_theme_stylebox_override("panel", style)
 
 func show_legal_moves():
@@ -89,12 +95,20 @@ func show_legal_moves():
 			legal_moves.append(int(id)-(1*direction))
 		else:
 			legal_moves.append(int(id)-(1*direction))
-		
-		
-		
-		legal_move_change.emit(self)
+	elif piece == "king":
+		legal_moves.append(int(id)+10)
+		legal_moves.append(int(id)-10)
+		legal_moves.append(int(id)-11)
+		legal_moves.append(int(id)-1)
+		legal_moves.append(int(id)+9)
+		legal_moves.append(int(id)+11)
+		legal_moves.append(int(id)+1)
+		legal_moves.append(int(id)-9)
 	else:
 		deselect_all.emit()
+	
+	if piece == "pawn" or piece == "king":
+		legal_move_change.emit(self)
 	
 	check_legal.emit()
 
@@ -136,3 +150,12 @@ func change_piece(new, new_colour = "light"):
 	else:
 		direction = 1
 		sprite.play(piece)
+
+func get_threats():
+	var here = int(id)
+	var dir = -1 if piece_colour == "dark" else 1
+	if piece == "pawn":
+		return [here - 10 - dir, here + 10 - dir]
+	if piece == "king":
+		return [here - 11, here - 10, here - 9, here - 1, here + 1, here + 9, here + 10, here + 11]
+	return []
