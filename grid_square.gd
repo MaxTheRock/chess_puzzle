@@ -81,7 +81,7 @@ func assign_place(place_name):
 	else:
 		sprite.play(piece)
 	# comment this when not testing
-	id_label.text = id
+	#id_label.text = id
 	$PanelContainer.add_theme_stylebox_override("panel", style)
 
 func show_legal_moves():

@@ -3,6 +3,7 @@ extends Control
 const grid_square = preload("res://scenes/grid_square.tscn")
 
 @onready var grid_container = $GridContainer
+@onready var winner_label = $PanelContainer/VBoxContainer/win_name
 
 var current_selected = [0, "none", [], "light"]
 var last_selected = [0, "none", [], "light"]
@@ -13,6 +14,8 @@ var last_move = [0, 0, "none", "light"]
 
 var turn = "light"
 var check = "none"
+
+var winner = "none"
 
 var light_control = []
 var dark_control = []
@@ -106,6 +109,7 @@ func apply_legal_move_ui(object):
 			object.legal_moves.erase(move)
 	current_selected = old_current
 	last_selected = old_last
+
 	for square in grid_container.get_children():
 		if int(square.id) in object.legal_moves:
 			square.legal_ui("legal_move")
@@ -208,23 +212,54 @@ func check_check(container, dark_con, light_con, test=false): # cooked name ik
 		return check
 
 func ai_move():
-	while true:
-		var square = grid_container.get_children().pick_random()
-		if square.piece == "none" or square.piece_colour == "light":
-			continue
-		square.legal_moves.clear()
-		square.show_legal_moves()
-		if len(square.legal_moves) == 0:
-			continue
-		var move_choice = square.legal_moves.pick_random()
-		if not((int(str(move_choice)[0]) >= 1 and int(str(move_choice)[0]) <= 8) and int(str(move_choice)[1]) >= 1 and int(str(move_choice)[1]) <= 8):
-			continue
-		var target_piece = "none"
-		for square2 in grid_container.get_children():
-			if int(square2.id) == move_choice:
-				target_piece = square2.piece
-		current_selected = [move_choice, target_piece, [], "dark"]
-		last_selected = [int(square.id), square.piece, square.legal_moves, "dark"]
-		
-		legal_checker()
-		break 
+	var all_legal = []
+	for square in grid_container.get_children():
+		if square.piece != "none" and square.piece_colour == "dark":
+			square.legal_moves.clear()
+			square.show_legal_moves()
+			for move in square.legal_moves.duplicate():
+				if int(move) >= 11 and int(move) <= 88 and int(move) % 10 >= 1 and int(move) % 10 <= 8:
+					all_legal.append(move)
+	if len(all_legal) > 0:
+		while true:
+			var square = grid_container.get_children().pick_random()
+			if square.piece == "none" or square.piece_colour == "light":
+				continue
+			square.legal_moves.clear()
+			square.show_legal_moves()
+			if len(square.legal_moves) == 0:
+				continue
+			var move_choice = square.legal_moves.pick_random()
+			if not (int(move_choice) >= 11 and int(move_choice) <= 88 and int(move_choice) % 10 >= 1 and int(move_choice) % 10 <= 8):
+				continue
+			var target_piece = "none"
+			for square2 in grid_container.get_children():
+				if int(square2.id) == move_choice:
+					target_piece = square2.piece
+			current_selected = [move_choice, target_piece, [], "dark"]
+			last_selected = [int(square.id), square.piece, square.legal_moves, "dark"]
+			
+			legal_checker()
+			turn = "light"
+			check_white_lost()
+			
+			break 
+	elif check == "dark":
+		winner = "white"
+		winner_label.text = winner
+	else:
+		winner = "stalemate"
+		winner_label.text = winner
+
+func check_white_lost():
+	var total_moves = 0
+	for square in grid_container.get_children():
+		if square.piece != "none" and square.piece_colour == "light":
+			square.legal_moves.clear()
+			square.show_legal_moves()
+			total_moves += len(square.legal_moves)
+	deselect_all_squares()
+
+	if total_moves == 0:
+		winner = "dark" if check == "light" else "stalemate"
+		winner_label.text = winner
